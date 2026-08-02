@@ -1,0 +1,13 @@
+[build]
+  # Injects GROQ env vars into index.html then deploys the root folder
+  command = "node scripts/inject-env.mjs"
+  publish = "."
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# SPA routing — all paths fall through to index.html
+[[redirects]]
+  from = "/*"
+  to   = "/index.html"
+  status = 200
